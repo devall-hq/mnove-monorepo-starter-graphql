@@ -1,0 +1,411 @@
+{
+  "$schema": "https://dev-all.com/schema.json",
+  "description": "PNPM + Turbo monorepo with a Node.js API (tsx watch) and a Vite-powered dashboard UI on port 3001, plus multiple internal packages with watchable build pipelines (tsup, bunchee, Maizzle). The API expects a local PostgreSQL instance for dev and test flows, while the dashboard runs concurrently with GraphQL codegen watcher. CI-style tasks are orchestrated via per-package scripts and root turbo pipelines.",
+  "dashboard": {
+    "port": 7777,
+    "websocketPort": 9082,
+    "openBrowser": true,
+    "projectName": "monorepo-fullstack-starter",
+    "emoji": "🚀",
+    "description": "API + Dashboard with library packages (tsx, Vite, tsup, bunchee, Maizzle, Vitest)"
+  },
+  "services": [
+    {
+      "id": "dashboard-dev",
+      "name": "Dashboard Dev (Vite)",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "apps/dashboard",
+      "port": 3001,
+      "autostart": true,
+      "autoOpen": true,
+      "stealPort": true,
+      "icon": "Layout"
+    },
+    {
+      "id": "api-dev",
+      "name": "API Dev Server",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "apps/api",
+      "autostart": true,
+      "stealPort": true,
+      "icon": "Server"
+    },
+    {
+      "id": "api-dev-docker",
+      "name": "API Dev (Docker env)",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev:docker"
+      ],
+      "cwd": "apps/api",
+      "secondary": true,
+      "icon": "Server"
+    },
+    {
+      "id": "emails-dev",
+      "name": "Emails Preview (Maizzle)",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "packages/emails",
+      "secondary": true,
+      "icon": "Mail"
+    },
+    {
+      "id": "logger-dev",
+      "name": "Logger Package Watch",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "packages/logger",
+      "secondary": true,
+      "icon": "Terminal"
+    },
+    {
+      "id": "schema-dev",
+      "name": "Schema Package Watch",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "packages/schema",
+      "secondary": true,
+      "icon": "FileCode2"
+    },
+    {
+      "id": "validation-schema-dev",
+      "name": "Validation Schema Watch",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "packages/validation-schema",
+      "secondary": true,
+      "icon": "FileCode2"
+    }
+  ],
+  "commands": [
+    {
+      "id": "root-build",
+      "name": "Build (Turbo)",
+      "description": "Run build across the monorepo via Turbo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "icon": "Package"
+    },
+    {
+      "id": "root-lint",
+      "name": "Lint (Turbo)",
+      "description": "Run lint across the monorepo via Turbo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "root-test",
+      "name": "Test (Turbo)",
+      "description": "Run tests across the monorepo via Turbo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "icon": "TestTube"
+    },
+    {
+      "id": "root-test-api-full",
+      "name": "API Tests: Full (root)",
+      "description": "From root, run the API's full test flow (setup test DB via Docker, run tests, then cleanup).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:api"
+      ],
+      "icon": "TestTube"
+    },
+    {
+      "id": "root-test-api-watch",
+      "name": "API Tests: Watch (root)",
+      "description": "From root, run the API test suite in watch mode.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:api:watch"
+      ],
+      "icon": "TestTube"
+    },
+    {
+      "id": "api-build",
+      "name": "API: build",
+      "description": "Build the API (clean, tsc build, and tsc-alias).",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "apps/api",
+      "icon": "Package"
+    },
+    {
+      "id": "api-lint",
+      "name": "API: lint",
+      "description": "Type-check with tsc and run ESLint on src.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "apps/api",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "api-test",
+      "name": "API: test",
+      "description": "Run API tests against test PostgreSQL on 5433.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "apps/api",
+      "icon": "TestTube"
+    },
+    {
+      "id": "api-test-ui",
+      "name": "API: test:ui",
+      "description": "Run Vitest in UI mode for the API (requires test DB on 5433).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:ui"
+      ],
+      "cwd": "apps/api",
+      "icon": "TestTube"
+    },
+    {
+      "id": "api-test-watch",
+      "name": "API: test:watch",
+      "description": "Run API tests in watch mode against test DB.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:watch"
+      ],
+      "cwd": "apps/api",
+      "icon": "TestTube"
+    },
+    {
+      "id": "api-test-setup",
+      "name": "API: test:setup",
+      "description": "Start test PostgreSQL via Docker Compose and generate GraphQL test code.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:setup"
+      ],
+      "cwd": "apps/api",
+      "icon": "TestTube"
+    },
+    {
+      "id": "api-test-cleanup",
+      "name": "API: test:cleanup",
+      "description": "Shutdown and remove test PostgreSQL Docker resources.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:cleanup"
+      ],
+      "cwd": "apps/api",
+      "icon": "TestTube"
+    },
+    {
+      "id": "api-test-full",
+      "name": "API: test:full",
+      "description": "Run full API test cycle (setup → tests → cleanup).",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:full"
+      ],
+      "cwd": "apps/api",
+      "icon": "TestTube"
+    },
+    {
+      "id": "api-test-codegen-graphql",
+      "name": "API: test:codegen:graphql",
+      "description": "Generate GraphQL code for API tests via graphql-codegen.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:codegen:graphql"
+      ],
+      "cwd": "apps/api",
+      "icon": "Package"
+    },
+    {
+      "id": "dashboard-build",
+      "name": "Dashboard: build",
+      "description": "Build the dashboard with Vite and generate types.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "apps/dashboard",
+      "icon": "Package"
+    },
+    {
+      "id": "dashboard-test",
+      "name": "Dashboard: test",
+      "description": "Run dashboard unit tests with Vitest.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "apps/dashboard",
+      "icon": "TestTube"
+    },
+    {
+      "id": "database-build",
+      "name": "Database pkg: build",
+      "description": "Generate DB client and build the package (tsup + declarations).",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/database",
+      "icon": "Package"
+    },
+    {
+      "id": "emails-build",
+      "name": "Emails pkg: build",
+      "description": "Build email templates (Maizzle) and TypeScript bundle (tsup).",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/emails",
+      "icon": "Package"
+    },
+    {
+      "id": "emails-build-maizzle",
+      "name": "Emails pkg: build:maizzle",
+      "description": "Build Maizzle templates for production.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:maizzle"
+      ],
+      "cwd": "packages/emails",
+      "icon": "Package"
+    },
+    {
+      "id": "emails-build-ts",
+      "name": "Emails pkg: build:ts",
+      "description": "Build TypeScript outputs for emails package with tsup.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:ts"
+      ],
+      "cwd": "packages/emails",
+      "icon": "Package"
+    },
+    {
+      "id": "logger-build",
+      "name": "Logger pkg: build",
+      "description": "Build logger package with bunchee.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/logger",
+      "icon": "Package"
+    },
+    {
+      "id": "logger-lint",
+      "name": "Logger pkg: lint",
+      "description": "Run ESLint on logger package.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "packages/logger",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "logger-test",
+      "name": "Logger pkg: test",
+      "description": "Run Jest tests for logger package.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "packages/logger",
+      "icon": "TestTube"
+    },
+    {
+      "id": "schema-build",
+      "name": "Schema pkg: build",
+      "description": "Build schema package bundles and type declarations with tsup.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/schema",
+      "icon": "Package"
+    },
+    {
+      "id": "ui-lint",
+      "name": "UI pkg: lint",
+      "description": "Run ESLint for UI package.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "packages/ui",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "validation-schema-build",
+      "name": "Validation Schema pkg: build",
+      "description": "Build validation schema package bundles and type declarations with tsup.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/validation-schema",
+      "icon": "Package"
+    }
+  ]
+}
